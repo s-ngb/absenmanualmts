@@ -1,71 +1,3 @@
-Conversation Log
-
-Menunggu server aktif dan browser merender...
-
-Aplikasi sudah selesai dan berjalan dengan baik! 🎉
-
-✅ Aplikasi Absensi Siap Digunakan
-
-📁 File: index.html
-
-🚀 Fitur Utama (lebih baik dari referensi)
-Fitur	Referensi Lama	Versi Baru
-Desain UI	Tailwind sederhana	Modern dengan sidebar + gradient
-Pengaturan ukuran	2 input angka	4 slider real-time (lebar kolom, tinggi baris, font, lebar nama)
-Data instansi	Terkunci MTsN Landak	Bisa ganti nama/logo/alamat bebas
-Kategori	Fixed 3	Bisa tambah/edit/hapus kategori
-Data pegawai	Hardcoded	CRUD lengkap + persistent
-Hari libur	Reset 2026 saja	Tambah/hapus + jenis (Libnas/Cuti Bersama)
-Simpan data	Tidak ada	Auto-save ke localStorage
-Warna libur	Merah + Hijau	Merah + Hijau + Ungu (Cuti Bersama)
-Print	A4/F4 manual	Auto A4 Landscape otomatis
-📋 Cara Pakai
-Buka di browser: jalankan server lokal (sudah aktif di port 8787) atau buka langsung file index.html
-Atur Instansi → klik tombol Instansi di header untuk ganti nama sekolah/lembaga
-Tambah Pegawai → tombol Data Pegawai
-Atur Libur → tombol Hari Libur
-Pilih Bulan/Tahun di sidebar → tabel otomatis update
-Cetak → tombol Cetak / PDF → otomatis keluar dialog print A4 Landscape
-
-Tip: Set workspace ke folder C:\Users\sulta\.gemini\antigravity\scratch\absensi-app agar lebih mudah dikelola!
-
-saya minta masukan data nama2 pegawai sesuai yg ada dari aplikasi yg saya berikan sebelumnya
-
-Saya perlu mengambil data nama pegawai lengkap dari referensi. Biar browser subagent yang ambilkan datanya.
-
-Sedang mengambil data pegawai dari referensi... ⏳
-
-Data lengkap sudah didapat! Sekarang saya masukkan semua 40 pegawai ke aplikasi.
-
-Memverifikasi data 40 pegawai telah dimuat...
-
-✅ Selesai! Semua 40 pegawai sudah dimasukkan ke aplikasi:
-
-👥 Data Pegawai yang Sudah Masuk
-
-Guru ASN — 31 orang
-
-#	Nama	Status	Gol
-1	Dwi Karsono, S.Pd.	PNS	IV/a
-2	Lisa Amalia R, S.Ag	PNS	IV/a
-3	Muthie Muslimah, S.Pd.I	PNS	III/d
-4	Linda Wulandari, SE	PNS	III/d
-...	(6 PNS lainnya)	PNS	III/c–III/b
-11–31	Mistriyatun s.d. Sugeng Widodo	PPPK	IX
-
-Guru Honorer — 4 orang: Kasmawati, Rasida, Aziza Azmi, Ita Permata Sari
-
-Tata Usaha & Bendahara — 5 orang: Abdul Hadi, Jaimah Fidduniah, Emi Sulastri, Sholeh Iskandar, Julfiza
-
-🔄 Penting: Karena Anda mungkin sudah pernah membuka aplikasi sebelumnya, buka browser → tekan Ctrl+Shift+R (hard refresh) agar data baru 40 pegawai terbaca. Data versi baru otomatis tersimpan dengan key v4 sehingga tidak bentrok dengan cache lama.
-
-📁 File: index.html
-
-saya minta agar bagian atasnya di turunkan lagi, krn akan di holder ke dalam map absen manual tanda tangan
-
-Paham! Pengguna ingin margin atas lebih besar agar saat dimasukkan ke map absen, klip/holder tidak menutupi konten. Saya tambahkan slider kontrol margin atas sekaligus naikkan default-nya.
-
-Your plan's baseline quota will refresh on 11/28/2026, 1:03:41 PM. To continue using this model now, enable AI Credit overages.
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -75,6 +7,7 @@ Your plan's baseline quota will refresh on 11/28/2026, 1:03:41 PM. To continue u
 <style>
 /* ==================== GOOGLE FONTS ==================== */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 /* ==================== VARIABLES ==================== */
 :root {
   --primary: #1e40af;
@@ -93,6 +26,7 @@ Your plan's baseline quota will refresh on 11/28/2026, 1:03:41 PM. To continue u
   --shadow: 0 4px 24px rgba(0,0,0,0.08);
   --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
 }
+
 /* ==================== RESET & BASE ==================== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -101,6 +35,7 @@ body {
   color: var(--text);
   min-height: 100vh;
 }
+
 /* ==================== HEADER ==================== */
 .app-header {
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
@@ -113,3 +48,1394 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 4px 20px rgba(30,64,175,0.3);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.header-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.header-brand .icon {
+  width: 44px; height: 44px; background: rgba(255,255,255,0.15);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.header-brand h1 { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.header-brand p { font-size: 11px; opacity: 0.75; margin-top: 2px; }
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; border-radius: 8px; border: none;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.18s; text-decoration: none;
+  white-space: nowrap;
+}
+.btn-white { background: #fff; color: var(--primary); }
+.btn-white:hover { background: #e0e7ff; }
+.btn-green { background: var(--accent); color: #fff; }
+.btn-green:hover { background: var(--accent-light); }
+.btn-orange { background: #f59e0b; color: #fff; }
+.btn-orange:hover { background: #d97706; }
+.btn-slate { background: #475569; color: #fff; }
+.btn-slate:hover { background: #334155; }
+.btn-red { background: var(--danger); color: #fff; }
+.btn-red:hover { background: #b91c1c; }
+.btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+.btn-ghost:hover { background: rgba(255,255,255,0.22); }
+.btn svg { width: 16px; height: 16px; }
+
+/* ==================== MAIN LAYOUT ==================== */
+.app-body { display: flex; gap: 0; min-height: calc(100vh - 70px); }
+.sidebar {
+  width: 300px; min-width: 280px; background: var(--card);
+  border-right: 1px solid var(--border);
+  overflow-y: auto; padding: 20px 16px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.content-area { flex: 1; overflow-x: auto; padding: 24px; min-width: 0; }
+.print-wrapper { min-width: 800px; }
+
+/* ==================== SIDEBAR ==================== */
+.sidebar-section {
+  background: #f8fafc; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px;
+}
+.sidebar-section-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted); display: flex; align-items: center; gap: 6px;
+}
+.sidebar-section-title .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.dot-blue { background: var(--primary); }
+.dot-green { background: var(--accent); }
+.dot-orange { background: var(--warning); }
+.dot-purple { background: #7c3aed; }
+
+label { font-size: 12px; font-weight: 600; color: var(--text); display: block; margin-bottom: 4px; }
+select, input[type="text"], input[type="number"], textarea {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: #fff; transition: border-color 0.15s;
+  outline: none;
+}
+select:focus, input:focus, textarea:focus { border-color: var(--primary-light); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.range-row { display: flex; align-items: center; gap: 8px; }
+.range-row input[type="range"] { flex: 1; accent-color: var(--primary); }
+.range-row span { font-size: 12px; font-weight: 700; color: var(--primary); min-width: 28px; text-align: center; }
+.hint { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+/* Info box */
+.info-box {
+  background: #fef9c3; border: 1px solid #fde047;
+  border-radius: 8px; padding: 10px 12px; font-size: 11px; color: #713f12; line-height: 1.5;
+}
+
+/* ==================== PRINT PAPER CONTAINER ==================== */
+.print-wrapper {
+  display: flex; justify-content: center;
+}
+.print-sheet {
+  background: #fff;
+  width: 277mm; /* A4 landscape width */
+  min-height: 190mm; /* A4 landscape height minus margins */
+  box-shadow: var(--shadow);
+  border-radius: 4px;
+  padding: 8mm 5mm 8mm 5mm;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  font-size: 8.5pt;
+  position: relative;
+}
+
+/* ==================== SHEET HEADER ==================== */
+.sheet-header { text-align: center; margin-bottom: 6px; }
+.sheet-header .kop-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px; }
+.sheet-header .kop-logo img { height: 54px; width: auto; }
+.sheet-header .kop-text { text-align: center; }
+.sheet-header .kop-instansi { font-size: 13pt; font-weight: 900; color: #000; line-height: 1.1; }
+.sheet-header .kop-sub { font-size: 9pt; font-weight: 700; }
+.sheet-header .kop-alamat { font-size: 7.5pt; color: #333; }
+.sheet-divider { border-top: 3px solid #000; border-bottom: 1px solid #000; margin: 4px 0; height: 3px; }
+.sheet-title { font-size: 12pt; font-weight: 900; text-transform: uppercase; margin-top: 6px; letter-spacing: 1px; }
+.sheet-subtitle { font-size: 8pt; font-weight: 700; margin-top: 2px; }
+.sheet-unit { font-size: 8pt; font-weight: 700; margin-top: 1px; }
+.sheet-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 5px; font-size: 8pt; font-weight: 700;
+  padding: 3px 0; border-bottom: 1px solid #666;
+}
+
+/* ==================== ATTENDANCE TABLE ==================== */
+.absen-table {
+  width: 100%; border-collapse: collapse;
+  table-layout: fixed; margin-top: 4px;
+}
+.absen-table th, .absen-table td {
+  border: 1px solid #000;
+  text-align: center; vertical-align: middle;
+  padding: 1px 1px; line-height: 1.1;
+  overflow: hidden;
+  font-size: 7.5pt;
+}
+.col-no { width: 20px; }
+.col-nama { width: 170px; text-align: left !important; padding: 2px 4px !important; }
+.col-gol { width: 28px; }
+.col-mp { width: 14px; font-size: 6.5pt; background: #f9fafb; }
+.col-jf { width: 14px; font-size: 6.5pt; background: #f9fafb; }
+.col-tgl { font-size: 7pt; }
+.col-pct { width: 20px; }
+.col-s { width: 16px; font-size: 6.5pt; }
+.col-i { width: 16px; font-size: 6.5pt; }
+.col-c { width: 16px; font-size: 6.5pt; }
+.col-dl { width: 18px; font-size: 6pt; }
+.col-tb { width: 18px; font-size: 6pt; }
+.col-tk { width: 18px; font-size: 6pt; }
+.col-ket { width: 36px; font-size: 7pt; }
+
+.absen-table thead th {
+  background: #e8eaf0; font-weight: 800; font-size: 7pt;
+}
+.weekend-col { background: #ff0000 !important; color: #fff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.holiday-col { background: #16a34a !important; color: #fff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.libnas-col { background: #7c3aed !important; color: #fff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+.absen-table td[contenteditable]:focus {
+  background: #fef08a !important; outline: none;
+}
+.row-name td { font-size: 7.5pt; font-weight: 700; }
+.row-nip td { font-size: 6.5pt; color: #333; }
+
+/* Entry rows height controlled by JS */
+.row-entry td { height: var(--row-h, 22pt); }
+
+/* ==================== FOOTER SIGN ==================== */
+.footer-sign {
+  margin-top: 10px; display: flex; justify-content: space-between; align-items: flex-start;
+}
+.footer-keterangan { font-size: 7pt; line-height: 1.6; }
+.footer-keterangan strong { font-size: 7.5pt; }
+.footer-ttd { text-align: center; font-size: 8pt; min-width: 180px; }
+.footer-ttd .ttd-kota { font-size: 7.5pt; margin-bottom: 2px; }
+.footer-ttd .ttd-nama {
+  font-weight: 800; font-size: 8.5pt; border-bottom: 1.5px solid #000;
+  display: inline-block; min-width: 140px; padding: 0 4px;
+}
+.footer-ttd .ttd-nip { font-size: 7pt; color: #333; }
+.ttd-space { height: 50px; }
+
+/* ==================== MODAL ==================== */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 999; display: none; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff; border-radius: var(--radius); width: 100%; max-width: 680px;
+  max-height: 90vh; display: flex; flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+.modal-header {
+  padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+}
+.modal-header h3 { font-size: 15px; font-weight: 700; }
+.modal-close {
+  width: 30px; height: 30px; border-radius: 6px; border: none;
+  background: rgba(255,255,255,0.15); color: #fff; font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.3); }
+.modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.modal-footer {
+  padding: 14px 20px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+}
+
+/* Table in modal */
+.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.data-table th {
+  background: #f1f5f9; padding: 8px 10px; text-align: left;
+  font-weight: 700; font-size: 11px; border-bottom: 2px solid var(--border);
+  position: sticky; top: 0;
+}
+.data-table td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.data-table tr:hover td { background: #f8fafc; }
+.data-table .action-btn {
+  padding: 4px 10px; border-radius: 6px; border: none;
+  font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+  font-family: inherit;
+}
+.btn-edit-sm { background: #dbeafe; color: #1d4ed8; }
+.btn-edit-sm:hover { background: #bfdbfe; }
+.btn-del-sm { background: #fee2e2; color: #dc2626; }
+.btn-del-sm:hover { background: #fecaca; }
+
+/* Badge */
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 700;
+}
+.badge-blue { background: #dbeafe; color: #1d4ed8; }
+.badge-green { background: #dcfce7; color: #15803d; }
+.badge-orange { background: #fef3c7; color: #d97706; }
+.badge-gray { background: #f1f5f9; color: #475569; }
+
+/* ==================== TOAST NOTIFICATION ==================== */
+.toast-container {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+  background: #1e293b; color: #fff; padding: 12px 18px;
+  border-radius: 10px; font-size: 13px; box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 10px;
+  animation: slideIn 0.3s ease;
+  max-width: 320px;
+}
+.toast.success { border-left: 4px solid var(--accent-light); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.info { border-left: 4px solid var(--primary-light); }
+@keyframes slideIn { from { transform: translateX(50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 30mm 5mm 10mm 5mm;
+  }
+  body { background: white !important; }
+  .app-header, .sidebar, .no-print, .toast-container { display: none !important; }
+  .app-body { display: block; }
+  .content-area { padding: 0 !important; }
+  .print-wrapper { justify-content: flex-start; }
+  .print-sheet {
+    width: 100% !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    page-break-after: always;
+  }
+  .absen-table { font-size: 7pt !important; }
+  .weekend-col, .holiday-col, .libnas-col {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  tbody.person-group { page-break-inside: avoid; break-inside: avoid; }
+  .footer-sign { page-break-inside: avoid; break-inside: avoid; }
+  thead { display: table-header-group; }
+  td[contenteditable]:focus { background: transparent !important; }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .sidebar { width: 260px; min-width: 240px; }
+  .print-sheet { width: 240mm; }
+}
+@media (max-width: 700px) {
+  .app-body { flex-direction: column; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Legend chip */
+.legend-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10px; padding: 3px 8px; border-radius: 999px;
+  font-weight: 600; border: 1px solid;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="app-header no-print">
+  <div class="header-brand">
+    <div class="icon">📋</div>
+    <div>
+      <h1 id="headerTitle">Sistem Absensi</h1>
+      <p id="headerSub">Siap Cetak A4 Landscape · Export Excel</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-white" onclick="doCetak()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+      Cetak / PDF
+    </button>
+    <button class="btn btn-green" onclick="exportExcel()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Export Excel
+    </button>
+    <button class="btn btn-ghost" onclick="openModal('modal-pegawai')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Data Pegawai
+    </button>
+    <button class="btn btn-orange" onclick="openModal('modal-libur')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Hari Libur
+    </button>
+    <button class="btn btn-slate" onclick="openModal('modal-ttd')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Pengesahan
+    </button>
+    <button class="btn btn-ghost" onclick="openModal('modal-instansi')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      Instansi
+    </button>
+  </div>
+</header>
+
+<!-- ==================== APP BODY ==================== -->
+<div class="app-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar no-print">
+
+    <!-- Filter Section -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title"><span class="dot dot-blue"></span> Filter Absensi</div>
+      <div>
+        <label>Kategori Absensi</label>
+        <select id="selKategori" onchange="renderSheet()"></select>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Bulan</label>
+          <select id="selBulan" onchange="renderSheet()">
+            <option value="0">Januari</option><option value="1">Februari</option>
+            <option value="2">Maret</option><option value="3">April</option>
+            <option value="4">Mei</option><option value="5">Juni</option>
+            <option value="6">Juli</option><option value="7">Agustus</option>
+            <option value="8">September</option><option value="9">Oktober</option>
+            <option value="10">November</option><option value="11">Desember</option>
+          </select>
+        </div>
+        <div>
+          <label>Tahun</label>
+          <select id="selTahun" onchange="renderSheet()"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Print Settings -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title"><span class="dot dot-green"></span> Pengaturan Cetak</div>
+      <div>
+        <label>Lebar Kolom Tanggal (px)</label>
+        <div class="range-row">
+          <input type="range" id="rLebarTgl" min="18" max="60" value="30" oninput="updateStyle()">
+          <span id="valLebarTgl">30</span>
+        </div>
+      </div>
+      <div>
+        <label>Tinggi Baris (px)</label>
+        <div class="range-row">
+          <input type="range" id="rTinggiBaris" min="14" max="55" value="22" oninput="updateStyle()">
+          <span id="valTinggiBaris">22</span>
+        </div>
+      </div>
+      <div>
+        <label>Ukuran Font Tabel (pt)</label>
+        <div class="range-row">
+          <input type="range" id="rFontSize" min="6" max="10" value="7" step="0.5" oninput="updateStyle()">
+          <span id="valFontSize">7</span>
+        </div>
+      </div>
+      <div>
+        <label>Lebar Kolom Nama (px)</label>
+        <div class="range-row">
+          <input type="range" id="rLebarNama" min="100" max="250" value="160" oninput="updateStyle()">
+          <span id="valLebarNama">160</span>
+        </div>
+      </div>
+      <div>
+        <label>Margin Atas / Holder Map (mm)</label>
+        <div class="range-row">
+          <input type="range" id="rMarginAtas" min="10" max="60" value="30" oninput="updateStyle()">
+          <span id="valMarginAtas">30</span>
+        </div>
+      </div>
+      <div class="info-box">
+        💡 Kertas A4 Landscape. Margin Atas default 30mm (aman untuk holder map), Kiri/Kanan 5mm. Gunakan <strong>Ctrl+P</strong> atau tombol Cetak.
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title"><span class="dot dot-orange"></span> Keterangan Warna</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="legend-chip" style="background:#fff0f0;color:#dc2626;border-color:#fca5a5">🔴 Sabtu/Ahad</span>
+        <span class="legend-chip" style="background:#f0fdf4;color:#15803d;border-color:#86efac">🟢 Libur Nasional</span>
+        <span class="legend-chip" style="background:#f5f3ff;color:#6d28d9;border-color:#c4b5fd">🟣 Cuti Bersama</span>
+      </div>
+      <div class="hint">S=Sakit, I=Ijin, C=Cuti, DL=Dinas Luar, TB=Tugas Belajar, TK=Tanpa Keterangan</div>
+    </div>
+
+  </aside>
+
+  <!-- PRINT CONTENT -->
+  <main class="content-area">
+    <div class="print-wrapper">
+      <div class="print-sheet" id="printSheet">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Modal: Data Instansi -->
+<div class="modal-backdrop" id="modal-instansi">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🏢 Pengaturan Instansi / Lembaga</h3>
+      <button class="modal-close" onclick="closeModal('modal-instansi')">×</button>
+    </div>
+    <div class="modal-body">
+      <div><label>Nama Instansi (baris 1 - besar)</label><input type="text" id="inst-nama" placeholder="Contoh: MTs NEGERI LANDAK"></div>
+      <div><label>Sub Instansi / Lingkungan</label><input type="text" id="inst-sub" placeholder="Contoh: DI LINGKUNGAN KANTOR KEMENTERIAN AGAMA KAB. LANDAK"></div>
+      <div><label>Unit Kerja</label><input type="text" id="inst-unit" placeholder="Contoh: UNIT : MTs NEGERI LANDAK"></div>
+      <div><label>Alamat Instansi</label><input type="text" id="inst-alamat" placeholder="Jl. ... Kabupaten ..."></div>
+      <div>
+        <label>Logo / Lambang (URL atau biarkan kosong)</label>
+        <input type="text" id="inst-logo" placeholder="https://... atau kosong">
+        <p class="hint" style="margin-top:4px">Paste URL gambar logo. Jika kosong, tidak ada logo.</p>
+      </div>
+      <div>
+        <label>Tampilkan KOP Surat</label>
+        <select id="inst-kop">
+          <option value="1">Ya - Tampilkan KOP</option>
+          <option value="0">Tidak - Hanya Judul Saja</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-slate" onclick="closeModal('modal-instansi')">Batal</button>
+      <button class="btn btn-green" onclick="saveInstansi()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Pengesahan TTD -->
+<div class="modal-backdrop" id="modal-ttd">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <h3>✍️ Pengaturan Tanda Tangan & Pengesahan</h3>
+      <button class="modal-close" onclick="closeModal('modal-ttd')">×</button>
+    </div>
+    <div class="modal-body">
+      <div><label>Kota</label><input type="text" id="ttd-kota" placeholder="Ngabang"></div>
+      <div><label>Jabatan Penandatangan</label><input type="text" id="ttd-jabatan" placeholder="Kepala,"></div>
+      <div><label>Nama Lengkap</label><input type="text" id="ttd-nama" placeholder="Drs. Ahmad, M.Pd."></div>
+      <div><label>NIP</label><input type="text" id="ttd-nip" placeholder="197001011990011001"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-slate" onclick="closeModal('modal-ttd')">Batal</button>
+      <button class="btn btn-green" onclick="saveTTD()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Hari Libur -->
+<div class="modal-backdrop" id="modal-libur">
+  <div class="modal" style="max-width:580px">
+    <div class="modal-header">
+      <h3>📅 Pengaturan Hari Libur & Cuti Bersama</h3>
+      <button class="modal-close" onclick="closeModal('modal-libur')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px">
+        <div class="sidebar-section-title" style="margin:0"><span class="dot dot-orange"></span> Tambah Hari Libur</div>
+        <div class="form-row">
+          <div><label>Tanggal</label><input type="date" id="libur-tgl" style="width:100%"></div>
+          <div>
+            <label>Jenis</label>
+            <select id="libur-jenis">
+              <option value="libnas">Libur Nasional</option>
+              <option value="cuti">Cuti Bersama</option>
+            </select>
+          </div>
+        </div>
+        <div><label>Keterangan</label><input type="text" id="libur-ket" placeholder="Contoh: Hari Raya Idul Fitri"></div>
+        <button class="btn btn-green" onclick="addLibur()" style="align-self:flex-start">+ Tambah</button>
+      </div>
+      <div style="max-height:300px;overflow-y:auto">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Aksi</th></tr></thead>
+          <tbody id="libur-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-red" onclick="resetLibur()">Reset Default 2026</button>
+      <button class="btn btn-slate" onclick="closeModal('modal-libur')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Data Pegawai -->
+<div class="modal-backdrop" id="modal-pegawai">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-header">
+      <h3>👥 Kelola Data Pegawai</h3>
+      <button class="modal-close" onclick="closeModal('modal-pegawai')">×</button>
+    </div>
+    <div class="modal-body">
+      <!-- Form -->
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px">
+        <div class="sidebar-section-title" style="margin:0"><span class="dot dot-blue"></span> <span id="form-peg-title">Tambah Pegawai Baru</span></div>
+        <input type="hidden" id="peg-id">
+        <div class="form-row">
+          <div style="grid-column:1/-1"><label>Nama Lengkap & Gelar</label><input type="text" id="peg-nama" placeholder="Ahmad Yani, S.Pd."></div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Kategori</label>
+            <select id="peg-kategori"></select>
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="peg-status">
+              <option value="PNS">PNS</option>
+              <option value="PPPK">PPPK</option>
+              <option value="Honorer">Honorer</option>
+              <option value="Non ASN">Non ASN</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>NIP (isi - jika tidak ada)</label>
+            <input type="text" id="peg-nip" placeholder="18 digit NIP atau -">
+          </div>
+          <div>
+            <label>Golongan / Ruang</label>
+            <input type="text" id="peg-gol" placeholder="IV/a atau IX atau -">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-green" onclick="savePegawai()">💾 Simpan</button>
+          <button class="btn btn-slate" onclick="cancelEditPeg()">Batal</button>
+        </div>
+      </div>
+      <!-- Table -->
+      <div style="max-height:300px;overflow-y:auto">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>Nama / NIP</th><th>Kategori</th><th>Status</th><th>Gol</th><th>Aksi</th></tr></thead>
+          <tbody id="peg-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-red" onclick="resetPegawai()">Reset ke Default</button>
+      <button class="btn btn-slate" onclick="closeModal('modal-pegawai')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Kelola Kategori -->
+<div class="modal-backdrop" id="modal-kategori">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <h3>📂 Kelola Kategori Absensi</h3>
+      <button class="modal-close" onclick="closeModal('modal-kategori')">×</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px">
+        <input type="hidden" id="kat-id">
+        <div><label>Nama Kategori</label><input type="text" id="kat-nama" placeholder="Guru ASN"></div>
+        <div><label>Judul di Lembar Absen</label><input type="text" id="kat-judul" placeholder="DAFTAR HADIR GURU"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-green" onclick="saveKategori()">💾 Simpan</button>
+          <button class="btn btn-slate" onclick="cancelKat()">Batal</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Kategori</th><th>Judul Lembar</th><th>Aksi</th></tr></thead>
+        <tbody id="kat-tbody"></tbody>
+      </table>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-slate" onclick="closeModal('modal-kategori')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Dynamic Style -->
+<style id="dynStyle"></style>
+
+<script>
+// ========================================================
+// DATA STORE (dengan localStorage persistence)
+// ========================================================
+const STORE_KEY = 'absensi_app_v4'; // versi baru — auto-reset dari v3
+
+function defaultData() {
+  const now = new Date();
+  return {
+    instansi: {
+      nama: 'MTs NEGERI LANDAK',
+      sub: 'DI LINGKUNGAN KANTOR KEMENTERIAN AGAMA KAB. LANDAK',
+      unit: 'UNIT : MTs NEGERI LANDAK',
+      alamat: 'Jl. Raya Ngabang, Kab. Landak, Kalimantan Barat',
+      logo: '',
+      kop: '1'
+    },
+    ttd: {
+      kota: 'Ngabang',
+      jabatan: 'Kepala,',
+      nama: 'Dwi Karsono, S.Pd.',
+      nip: '198009012005011004'
+    },
+    kategori: [
+      { id: 1, nama: 'Guru ASN', judul: 'DAFTAR HADIR GURU' },
+      { id: 2, nama: 'Guru Honorer', judul: 'DAFTAR HADIR GURU' },
+      { id: 3, nama: 'Tata Usaha & Bendahara', judul: 'DAFTAR HADIR TATA USAHA DAN BENDAHARA' }
+    ],
+    pegawai: [
+      // === GURU ASN (31 orang) ===
+      {id:1,  nama:'Dwi Karsono, S.Pd.',                  nip:'198009012005011004', kategoriId:1, status:'PNS',  gol:'IV/a'},
+      {id:2,  nama:'Lisa Amalia R, S.Ag',                 nip:'197412252005012006', kategoriId:1, status:'PNS',  gol:'IV/a'},
+      {id:3,  nama:'Muthie Muslimah, S.Pd.I',             nip:'197705012007102004', kategoriId:1, status:'PNS',  gol:'III/d'},
+      {id:4,  nama:'Linda Wulandari, SE',                 nip:'198201262009122004', kategoriId:1, status:'PNS',  gol:'III/d'},
+      {id:5,  nama:'Uray Rasmi, S.Si',                    nip:'198310302011012011', kategoriId:1, status:'PNS',  gol:'III/d'},
+      {id:6,  nama:'Erawaty, S.Pd',                       nip:'198202222011012013', kategoriId:1, status:'PNS',  gol:'III/d'},
+      {id:7,  nama:'Mudya Afrianti, S.Pd',                nip:'199104272020122020', kategoriId:1, status:'PNS',  gol:'III/c'},
+      {id:8,  nama:'Fakhrunnisa, S.HI',                   nip:'199402142020122020', kategoriId:1, status:'PNS',  gol:'III/c'},
+      {id:9,  nama:'Ratih Purnama Sari, S.Pd.',           nip:'199401132020122028', kategoriId:1, status:'PNS',  gol:'III/c'},
+      {id:10, nama:'M. Muhdi, S.Ag.',                     nip:'196607172005011005', kategoriId:1, status:'PNS',  gol:'III/b'},
+      {id:11, nama:'Mistriyatun, S.Pd.',                  nip:'198908122023212047', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:12, nama:'Supiana. S.Pd.',                      nip:'198908062023212042', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:13, nama:'Wan Muhlish El Abid, S.Pd.',          nip:'199003222023211011', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:14, nama:'Tri Haryati, S.Pd.',                  nip:'199109122023212034', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:15, nama:'Syaiful Ulum, S.Pd.I., M.Pd.',        nip:'198510142023211016', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:16, nama:'Muhammad Solihin, S.Pd.I.',           nip:'198302122023211016', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:17, nama:'Aswandi, S.Pd.',                      nip:'198704142023211021', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:18, nama:'Diniati, S.Pd.',                      nip:'198701252023212038', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:19, nama:'Fenny Budiyanti, S.Pd.',              nip:'199303212023212046', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:20, nama:'Andi Gafaruddin, S.Pd.I.',            nip:'198808112024211011', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:21, nama:'Budi Primaono, S.Pd.',                nip:'199002172025211015', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:22, nama:'Angytries Putri Pararo, S.Pd.',       nip:'199304122025212020', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:23, nama:'Mulyanto, S.Pd.',                     nip:'198410022025211015', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:24, nama:'Rinni Juliati Simanungkalit, S.Pd.',  nip:'199505042025212012', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:25, nama:'Nurul Amalia, S.Pd.',                 nip:'199310172025212017', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:26, nama:'Novri Hardi, S.Pd.',                  nip:'199411132025211009', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:27, nama:'Meliana, S.Pd.',                      nip:'199704092025212007', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:28, nama:'Gusti Rizal Wahyudi, S.Pd.',          nip:'199208282025051002', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:29, nama:'Novita Aprilia, S.Pd.',               nip:'199404022025052003', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:30, nama:"Muthi'ah Mutiara Rahmini, S.Pd.",     nip:'199901272025052010', kategoriId:1, status:'PPPK', gol:'IX'},
+      {id:31, nama:'Sugeng Widodo, S.Pd.',                nip:'199412262025211047', kategoriId:1, status:'PPPK', gol:'IX'},
+      // === GURU HONORER (4 orang) ===
+      {id:32, nama:'Kasmawati, S.Pd.',                    nip:'-', kategoriId:2, status:'Non ASN', gol:'-'},
+      {id:33, nama:'Rasida, S.Pd.',                       nip:'-', kategoriId:2, status:'Non ASN', gol:'-'},
+      {id:34, nama:'Aziza Azmi, S.Pd.',                   nip:'-', kategoriId:2, status:'Non ASN', gol:'-'},
+      {id:35, nama:'Ita Permata Sari, S.Kom.',            nip:'-', kategoriId:2, status:'Non ASN', gol:'-'},
+      // === TATA USAHA & BENDAHARA (5 orang) ===
+      {id:36, nama:'Abdul Hadi, S.Ag.',                   nip:'196912081993101001', kategoriId:3, status:'PNS',  gol:'III/d'},
+      {id:37, nama:'Jaimah Fidduniah',                    nip:'198301032014112002', kategoriId:3, status:'PNS',  gol:'II/b'},
+      {id:38, nama:'Emi Sulastri',                        nip:'199012222025212019', kategoriId:3, status:'PPPK', gol:'V'},
+      {id:39, nama:'Sholeh Iskandar',                     nip:'197406212025211005', kategoriId:3, status:'PPPK', gol:'IX'},
+      {id:40, nama:'Julfiza, S.T.',                       nip:'198507212025211058', kategoriId:3, status:'PPPK', gol:'IX'},
+    ],
+    libur: defaultLibur2026(),
+    settings: { lebarTgl:30, tinggiBaris:22, fontSize:7, lebarNama:160, marginAtas:30 },
+    filter: { kategoriId:1, bulan: now.getMonth(), tahun: now.getFullYear() }
+  };
+}
+
+function defaultLibur2026() {
+  return [
+    {tgl:'2026-01-01', ket:'Tahun Baru 2026', jenis:'libnas'},
+    {tgl:'2026-01-27', ket:'Isra Miraj Nabi Muhammad SAW', jenis:'libnas'},
+    {tgl:'2026-01-28', ket:'Cuti Bersama Isra Miraj', jenis:'cuti'},
+    {tgl:'2026-02-17', ket:'Tahun Baru Imlek 2577', jenis:'libnas'},
+    {tgl:'2026-03-20', ket:'Hari Raya Nyepi', jenis:'libnas'},
+    {tgl:'2026-03-20', ket:'Wafat Isa Al-Masih', jenis:'libnas'},
+    {tgl:'2026-03-27', ket:'Hari Raya Idul Fitri 1447 H', jenis:'libnas'},
+    {tgl:'2026-03-28', ket:'Hari Raya Idul Fitri 1447 H', jenis:'libnas'},
+    {tgl:'2026-03-23', ket:'Cuti Bersama Idul Fitri', jenis:'cuti'},
+    {tgl:'2026-03-24', ket:'Cuti Bersama Idul Fitri', jenis:'cuti'},
+    {tgl:'2026-03-25', ket:'Cuti Bersama Idul Fitri', jenis:'cuti'},
+    {tgl:'2026-03-26', ket:'Cuti Bersama Idul Fitri', jenis:'cuti'},
+    {tgl:'2026-04-02', ket:'Cuti Bersama Idul Fitri', jenis:'cuti'},
+    {tgl:'2026-05-01', ket:'Hari Buruh Internasional', jenis:'libnas'},
+    {tgl:'2026-05-07', ket:'Kenaikan Isa Al-Masih', jenis:'libnas'},
+    {tgl:'2026-05-24', ket:'Hari Raya Waisak 2570 BE', jenis:'libnas'},
+    {tgl:'2026-06-01', ket:'Hari Lahir Pancasila', jenis:'libnas'},
+    {tgl:'2026-06-05', ket:'Hari Raya Idul Adha 1447 H', jenis:'libnas'},
+    {tgl:'2026-06-25', ket:'Tahun Baru Islam 1448 H', jenis:'libnas'},
+    {tgl:'2026-08-17', ket:'Hari Kemerdekaan Indonesia', jenis:'libnas'},
+    {tgl:'2026-09-04', ket:'Maulid Nabi Muhammad SAW', jenis:'libnas'},
+    {tgl:'2026-12-25', ket:'Hari Raya Natal', jenis:'libnas'},
+  ];
+}
+
+let DB = loadDB();
+
+function loadDB() {
+  try {
+    const s = localStorage.getItem(STORE_KEY);
+    if (s) {
+      const d = JSON.parse(s);
+      // merge missing fields from default
+      const def = defaultData();
+      return {
+        instansi: {...def.instansi, ...d.instansi},
+        ttd: {...def.ttd, ...d.ttd},
+        kategori: d.kategori || def.kategori,
+        pegawai: d.pegawai || def.pegawai,
+        libur: d.libur || def.libur,
+        settings: {...def.settings, ...(d.settings||{})},
+        filter: {...def.filter, ...(d.filter||{})}
+      };
+    }
+  } catch(e) {}
+  return defaultData();
+}
+
+function saveDB() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(DB));
+}
+
+// ========================================================
+// UTILITY
+// ========================================================
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HARI = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+function daysInMonth(year, month) { return new Date(year, month+1, 0).getDate(); }
+function dayOfWeek(year, month, day) { return new Date(year, month, day).getDay(); } // 0=Sun,6=Sat
+
+function getHolidayInfo(year, month, day) {
+  const tgl = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  return DB.libur.find(h => h.tgl === tgl) || null;
+}
+
+function toast(msg, type='success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${type==='success'?'✅':type==='error'?'❌':'ℹ️'}</span> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Close modal on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(el => {
+  el.addEventListener('click', e => { if(e.target === el) el.classList.remove('open'); });
+});
+
+// ========================================================
+// INIT
+// ========================================================
+function init() {
+  // Set tahun options
+  const selTahun = document.getElementById('selTahun');
+  const curY = new Date().getFullYear();
+  for(let y = curY-2; y <= curY+8; y++) {
+    const o = document.createElement('option');
+    o.value = y; o.textContent = y;
+    if(y === DB.filter.tahun) o.selected = true;
+    selTahun.appendChild(o);
+  }
+
+  // Set bulan
+  document.getElementById('selBulan').value = DB.filter.bulan;
+
+  // Settings sliders
+  document.getElementById('rLebarTgl').value = DB.settings.lebarTgl;
+  document.getElementById('valLebarTgl').textContent = DB.settings.lebarTgl;
+  document.getElementById('rTinggiBaris').value = DB.settings.tinggiBaris;
+  document.getElementById('valTinggiBaris').textContent = DB.settings.tinggiBaris;
+  document.getElementById('rFontSize').value = DB.settings.fontSize;
+  document.getElementById('valFontSize').textContent = DB.settings.fontSize;
+  document.getElementById('rLebarNama').value = DB.settings.lebarNama;
+  document.getElementById('valLebarNama').textContent = DB.settings.lebarNama;
+  document.getElementById('rMarginAtas').value = DB.settings.marginAtas ?? 30;
+  document.getElementById('valMarginAtas').textContent = DB.settings.marginAtas ?? 30;
+
+  updateKategoriSelect();
+  updateStyle();
+  renderSheet();
+}
+
+function updateKategoriSelect() {
+  const sel = document.getElementById('selKategori');
+  sel.innerHTML = '';
+  DB.kategori.forEach(k => {
+    const o = document.createElement('option');
+    o.value = k.id; o.textContent = k.nama;
+    if(k.id === DB.filter.kategoriId) o.selected = true;
+    sel.appendChild(o);
+  });
+  // Also update peg-kategori select in modal
+  const selPegKat = document.getElementById('peg-kategori');
+  if(selPegKat) {
+    selPegKat.innerHTML = '';
+    DB.kategori.forEach(k => {
+      const o = document.createElement('option');
+      o.value = k.id; o.textContent = k.nama;
+      selPegKat.appendChild(o);
+    });
+  }
+}
+
+function updateStyle() {
+  const lebar = document.getElementById('rLebarTgl').value;
+  const tinggi = document.getElementById('rTinggiBaris').value;
+  const fs = document.getElementById('rFontSize').value;
+  const nama = document.getElementById('rLebarNama').value;
+  const marginAtas = document.getElementById('rMarginAtas').value;
+
+  document.getElementById('valLebarTgl').textContent = lebar;
+  document.getElementById('valTinggiBaris').textContent = tinggi;
+  document.getElementById('valFontSize').textContent = fs;
+  document.getElementById('valLebarNama').textContent = nama;
+  document.getElementById('valMarginAtas').textContent = marginAtas;
+
+  DB.settings = { lebarTgl:+lebar, tinggiBaris:+tinggi, fontSize:+fs, lebarNama:+nama, marginAtas:+marginAtas };
+  saveDB();
+
+  document.getElementById('dynStyle').textContent = `
+    .print-sheet { padding-top: ${marginAtas}mm !important; }
+    .col-tgl { width: ${lebar}px !important; min-width: ${lebar}px !important; }
+    .row-entry td { height: ${tinggi}px !important; }
+    .absen-table { font-size: ${fs}pt !important; }
+    .col-nama { width: ${nama}px !important; }
+    @media print {
+      @page { size: A4 landscape; margin: ${marginAtas}mm 5mm 10mm 5mm; }
+      .print-sheet { padding-top: 0 !important; }
+      .col-tgl { width: ${lebar}px !important; min-width: ${lebar}px !important; }
+      .row-entry td { height: ${tinggi}px !important; }
+      .absen-table { font-size: ${fs}pt !important; }
+      .col-nama { width: ${nama}px !important; }
+    }
+  `;
+}
+
+// ========================================================
+// RENDER SHEET
+// ========================================================
+function renderSheet() {
+  const katId = parseInt(document.getElementById('selKategori').value);
+  const bulan = parseInt(document.getElementById('selBulan').value);
+  const tahun = parseInt(document.getElementById('selTahun').value);
+
+  DB.filter = { kategoriId: katId, bulan, tahun };
+  saveDB();
+
+  const kat = DB.kategori.find(k => k.id === katId);
+  const pegList = DB.pegawai.filter(p => p.kategoriId === katId);
+  const totalDays = daysInMonth(tahun, bulan);
+  const lastDay = new Date(tahun, bulan+1, 0);
+
+  // Build day info
+  const days = [];
+  for(let d = 1; d <= totalDays; d++) {
+    const dow = dayOfWeek(tahun, bulan, d);
+    const isWeekend = (dow === 0 || dow === 6);
+    const holiday = getHolidayInfo(tahun, bulan, d);
+    days.push({ d, dow, isWeekend, holiday });
+  }
+
+  // Header HTML
+  const inst = DB.instansi;
+  const ttd = DB.ttd;
+  let kopHTML = '';
+  if(inst.kop === '1') {
+    kopHTML = `
+      <div class="kop-logo">
+        ${inst.logo ? `<img src="${inst.logo}" alt="Logo">` : ''}
+        <div class="kop-text">
+          <div class="kop-instansi">${inst.nama}</div>
+          <div class="kop-sub">${inst.sub}</div>
+          <div class="kop-alamat">${inst.alamat}</div>
+        </div>
+      </div>
+      <div class="sheet-divider"></div>
+    `;
+  }
+
+  // Build columns head row 1
+  let thDays1 = '';
+  days.forEach(({d, isWeekend, holiday}) => {
+    let cls = 'col-tgl';
+    if(isWeekend) cls += ' weekend-col';
+    else if(holiday?.jenis === 'cuti') cls += ' libnas-col';
+    else if(holiday) cls += ' holiday-col';
+    thDays1 += `<th class="${cls}" title="${holiday?holiday.ket:''}">${String(d).padStart(2,'0')}</th>`;
+  });
+
+  // Build columns head row 2 - same coloring
+  let thDays2 = '';
+  days.forEach(({d, isWeekend, holiday}) => {
+    let cls = 'col-tgl';
+    if(isWeekend) cls += ' weekend-col';
+    else if(holiday?.jenis === 'cuti') cls += ' libnas-col';
+    else if(holiday) cls += ' holiday-col';
+    thDays2 += `<th class="${cls}"></th>`;
+  });
+
+  // Build rows
+  let rowsHTML = '';
+  pegList.forEach((peg, idx) => {
+    // 4 rows per person: (M-J), (M-F), (P-J), (P-F)
+    const edCell = (cls='') => `<td class="row-entry ${cls}" contenteditable="true"></td>`;
+    const edDays = (extra='') => days.map(({isWeekend,holiday}) => {
+      let cls = 'row-entry';
+      if(isWeekend) cls += ' weekend-col';
+      else if(holiday?.jenis === 'cuti') cls += ' libnas-col';
+      else if(holiday) cls += ' holiday-col';
+      return `<td class="${cls}" contenteditable="${!isWeekend&&!holiday}"></td>`;
+    }).join('');
+
+    // summary cells editable
+    const sumCells = `<td class="col-s row-entry" contenteditable="true"></td><td class="col-i row-entry" contenteditable="true"></td><td class="col-c row-entry" contenteditable="true"></td><td class="col-dl row-entry" contenteditable="true"></td><td class="col-tb row-entry" contenteditable="true"></td><td class="col-tk row-entry" contenteditable="true"></td>`;
+
+    rowsHTML += `
+    <tbody class="person-group">
+      <tr class="row-name">
+        <td class="col-no" rowspan="4">${idx+1}</td>
+        <td class="col-nama" rowspan="2" style="text-align:left;padding:2px 4px;font-weight:700;font-size:7.5pt">${peg.nama}</td>
+        <td class="col-gol" rowspan="2">${peg.gol||'-'}</td>
+        <td class="col-mp" rowspan="2">M</td>
+        <td class="col-jf">J</td>
+        ${edDays()}
+        <td class="col-pct row-entry" contenteditable="true"></td>
+        ${sumCells}
+        <td class="col-ket" rowspan="4" style="font-size:7pt">${peg.status||''}</td>
+      </tr>
+      <tr class="row-nip">
+        <td class="col-jf">F</td>
+        ${edDays()}
+        <td class="col-pct row-entry" contenteditable="true"></td>
+        ${sumCells}
+      </tr>
+      <tr>
+        <td class="col-nama" rowspan="2" style="background:#f9fafb;font-size:6.5pt;color:#666;padding:2px 4px">NIP: ${peg.nip||'-'}</td>
+        <td class="col-gol" rowspan="2" style="background:#f9fafb"></td>
+        <td class="col-mp" rowspan="2">P</td>
+        <td class="col-jf">J</td>
+        ${edDays()}
+        <td class="col-pct row-entry" contenteditable="true"></td>
+        ${sumCells}
+      </tr>
+      <tr>
+        <td class="col-jf">F</td>
+        ${edDays()}
+        <td class="col-pct row-entry" contenteditable="true"></td>
+        ${sumCells}
+      </tr>
+    </tbody>
+    `;
+  });
+
+  if(pegList.length === 0) {
+    rowsHTML = `<tbody><tr><td colspan="999" style="padding:20px;text-align:center;color:#94a3b8">Tidak ada pegawai dalam kategori ini. Tambahkan via tombol <strong>Data Pegawai</strong>.</td></tr></tbody>`;
+  }
+
+  // Footer TTD
+  const lastDate = `${ttd.kota}, ${lastDay.getDate()} ${BULAN[bulan]} ${tahun}`;
+
+  const sheet = document.getElementById('printSheet');
+  sheet.innerHTML = `
+    <div class="sheet-header">
+      ${kopHTML}
+      <div class="sheet-title">${kat?.judul || 'DAFTAR HADIR'}</div>
+      <div class="sheet-subtitle">${inst.sub}</div>
+      <div class="sheet-unit">${inst.unit}</div>
+      <div class="sheet-meta">
+        <span>BULAN : ${BULAN[bulan].toUpperCase()} ${tahun}</span>
+        <span>Format Cetak: A4 Landscape</span>
+      </div>
+    </div>
+
+    <table class="absen-table">
+      <thead>
+        <tr>
+          <th class="col-no" rowspan="2">NO</th>
+          <th class="col-nama" rowspan="2">NAMA / NIP</th>
+          <th class="col-gol" rowspan="2">GOL</th>
+          <th class="col-mp" rowspan="2"></th>
+          <th class="col-jf" rowspan="2"></th>
+          <th colspan="${totalDays}" style="letter-spacing:2px">TANGGAL</th>
+          <th class="col-pct" rowspan="2">%</th>
+          <th colspan="6">JUMLAH</th>
+          <th class="col-ket" rowspan="2">KET</th>
+        </tr>
+        <tr>
+          ${thDays1}
+          <th class="col-s">S</th>
+          <th class="col-i">I</th>
+          <th class="col-c">C</th>
+          <th class="col-dl">DL</th>
+          <th class="col-tb">TB</th>
+          <th class="col-tk">TK</th>
+        </tr>
+      </thead>
+      ${rowsHTML}
+    </table>
+
+    <div class="footer-sign">
+      <div class="footer-keterangan">
+        <strong>KETERANGAN :</strong><br>
+        A. M = Masuk &nbsp; P = Pulang &nbsp; J = Jam &nbsp; F = Paraf<br>
+        B. S = Sakit &nbsp; I = Ijin &nbsp; C = Cuti &nbsp; DL = Dinas Luar &nbsp; TB = Tugas Belajar &nbsp; TK = Tanpa Keterangan<br>
+        C. 🔴 Sabtu/Ahad &nbsp; 🟢 Libur Nasional &nbsp; 🟣 Cuti Bersama
+      </div>
+      <div class="footer-ttd">
+        <div class="ttd-kota">${lastDate}</div>
+        <div>${ttd.jabatan}</div>
+        <div class="ttd-space"></div>
+        <div class="ttd-nama">${ttd.nama}</div>
+        <div class="ttd-nip">NIP. ${ttd.nip}</div>
+      </div>
+    </div>
+  `;
+
+  // Update header
+  document.getElementById('headerTitle').textContent = inst.nama;
+  document.getElementById('headerSub').textContent = `${kat?.nama||''} · ${BULAN[bulan]} ${tahun} · Siap Cetak A4`;
+}
+
+// ========================================================
+// PRINT
+// ========================================================
+function doCetak() {
+  window.print();
+}
+
+// ========================================================
+// EXPORT EXCEL (simple CSV approach via data URI)
+// ========================================================
+function exportExcel() {
+  const katId = DB.filter.kategoriId;
+  const bulan = DB.filter.bulan;
+  const tahun = DB.filter.tahun;
+  const kat = DB.kategori.find(k => k.id === katId);
+  const pegList = DB.pegawai.filter(p => p.kategoriId === katId);
+  const totalDays = daysInMonth(tahun, bulan);
+
+  let csv = `\uFEFF`;
+  csv += `${kat?.judul||'DAFTAR HADIR'}\n`;
+  csv += `${DB.instansi.unit}\n`;
+  csv += `Bulan: ${BULAN[bulan]} ${tahun}\n\n`;
+
+  // Header
+  let header = 'NO,NAMA,NIP,GOL,STATUS';
+  for(let d=1; d<=totalDays; d++) header += `,${String(d).padStart(2,'0')}`;
+  header += ',S,I,C,DL,TB,TK,KET';
+  csv += header + '\n';
+
+  // Rows
+  pegList.forEach((peg, idx) => {
+    let row = `${idx+1},"${peg.nama}","${peg.nip||'-'}","${peg.gol||'-'}","${peg.status||''}"`;
+    for(let d=1; d<=totalDays; d++) row += ',';
+    row += ',,,,,,';
+    row += `,"${peg.status||''}"`;
+    csv += row + '\n';
+  });
+
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Absen_${kat?.nama?.replace(/\s+/g,'_')}_${BULAN[bulan]}_${tahun}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast(`Export berhasil: Absen_${BULAN[bulan]}_${tahun}.csv`);
+}
+
+// ========================================================
+// INSTANSI MODAL
+// ========================================================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  if(id === 'modal-instansi') {
+    const inst = DB.instansi;
+    document.getElementById('inst-nama').value = inst.nama;
+    document.getElementById('inst-sub').value = inst.sub;
+    document.getElementById('inst-unit').value = inst.unit;
+    document.getElementById('inst-alamat').value = inst.alamat;
+    document.getElementById('inst-logo').value = inst.logo;
+    document.getElementById('inst-kop').value = inst.kop;
+  }
+  if(id === 'modal-ttd') {
+    document.getElementById('ttd-kota').value = DB.ttd.kota;
+    document.getElementById('ttd-jabatan').value = DB.ttd.jabatan;
+    document.getElementById('ttd-nama').value = DB.ttd.nama;
+    document.getElementById('ttd-nip').value = DB.ttd.nip;
+  }
+  if(id === 'modal-pegawai') {
+    cancelEditPeg();
+    renderPegawaTable();
+  }
+  if(id === 'modal-libur') renderLiburTable();
+  if(id === 'modal-kategori') renderKatTable();
+}
+
+function saveInstansi() {
+  DB.instansi = {
+    nama: document.getElementById('inst-nama').value.trim() || DB.instansi.nama,
+    sub: document.getElementById('inst-sub').value.trim(),
+    unit: document.getElementById('inst-unit').value.trim(),
+    alamat: document.getElementById('inst-alamat').value.trim(),
+    logo: document.getElementById('inst-logo').value.trim(),
+    kop: document.getElementById('inst-kop').value
+  };
+  saveDB();
+  renderSheet();
+  closeModal('modal-instansi');
+  toast('Data instansi berhasil disimpan!');
+}
+
+function saveTTD() {
+  DB.ttd = {
+    kota: document.getElementById('ttd-kota').value.trim(),
+    jabatan: document.getElementById('ttd-jabatan').value.trim(),
+    nama: document.getElementById('ttd-nama').value.trim(),
+    nip: document.getElementById('ttd-nip').value.trim()
+  };
+  saveDB();
+  renderSheet();
+  closeModal('modal-ttd');
+  toast('Data pengesahan berhasil disimpan!');
+}
+
+// ========================================================
+// PEGAWAI
+// ========================================================
+function renderPegawaTable() {
+  updateKategoriSelect();
+  const tbody = document.getElementById('peg-tbody');
+  if(!tbody) return;
+  tbody.innerHTML = '';
+  DB.pegawai.forEach((peg, idx) => {
+    const kat = DB.kategori.find(k => k.id === peg.kategoriId);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${idx+1}</td>
+      <td><div style="font-weight:700;font-size:12px">${peg.nama}</div><div style="font-size:10px;color:#64748b">NIP: ${peg.nip||'-'}</div></td>
+      <td><span class="badge badge-blue">${kat?.nama||'-'}</span></td>
+      <td><span class="badge ${peg.status==='PNS'?'badge-green':peg.status==='PPPK'?'badge-orange':'badge-gray'}">${peg.status||'-'}</span></td>
+      <td>${peg.gol||'-'}</td>
+      <td style="display:flex;gap:4px">
+        <button class="action-btn btn-edit-sm" onclick="editPeg(${peg.id})">Edit</button>
+        <button class="action-btn btn-del-sm" onclick="deletePeg(${peg.id})">Hapus</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function editPeg(id) {
+  const peg = DB.pegawai.find(p => p.id === id);
+  if(!peg) return;
+  document.getElementById('peg-id').value = peg.id;
+  document.getElementById('peg-nama').value = peg.nama;
+  document.getElementById('peg-nip').value = peg.nip||'';
+  document.getElementById('peg-gol').value = peg.gol||'';
+  document.getElementById('peg-status').value = peg.status||'PNS';
+  document.getElementById('peg-kategori').value = peg.kategoriId;
+  document.getElementById('form-peg-title').textContent = `Edit: ${peg.nama}`;
+}
+
+function cancelEditPeg() {
+  document.getElementById('peg-id').value = '';
+  document.getElementById('peg-nama').value = '';
+  document.getElementById('peg-nip').value = '';
+  document.getElementById('peg-gol').value = '';
+  document.getElementById('peg-status').value = 'PNS';
+  document.getElementById('form-peg-title').textContent = 'Tambah Pegawai Baru';
+}
+
+function savePegawai() {
+  const id = document.getElementById('peg-id').value;
+  const nama = document.getElementById('peg-nama').value.trim();
+  if(!nama) { toast('Nama wajib diisi!', 'error'); return; }
+
+  const data = {
+    nama,
+    nip: document.getElementById('peg-nip').value.trim() || '-',
+    gol: document.getElementById('peg-gol').value.trim() || '-',
+    status: document.getElementById('peg-status').value,
+    kategoriId: parseInt(document.getElementById('peg-kategori').value)
+  };
+
+  if(id) {
+    const idx = DB.pegawai.findIndex(p => p.id === parseInt(id));
+    if(idx >= 0) { DB.pegawai[idx] = {...DB.pegawai[idx], ...data}; toast('Data pegawai diperbarui!'); }
+  } else {
+    const newId = Math.max(0, ...DB.pegawai.map(p => p.id)) + 1;
+    DB.pegawai.push({id: newId, ...data});
+    toast('Pegawai baru ditambahkan!');
+  }
+  saveDB();
+  cancelEditPeg();
+  renderPegawaTable();
+  renderSheet();
+}
+
+function deletePeg(id) {
+  if(!confirm('Hapus pegawai ini?')) return;
+  DB.pegawai = DB.pegawai.filter(p => p.id !== id);
+  saveDB();
+  renderPegawaTable();
+  renderSheet();
+  toast('Pegawai dihapus.');
+}
+
+function resetPegawai() {
+  if(!confirm('Reset semua data pegawai ke default? Data yang sudah diubah akan hilang.')) return;
+  DB.pegawai = defaultData().pegawai;
+  saveDB();
+  renderPegawaTable();
+  renderSheet();
+  toast('Data pegawai direset ke default.');
+}
+
+// ========================================================
+// HARI LIBUR
+// ========================================================
+function renderLiburTable() {
+  const tbody = document.getElementById('libur-tbody');
+  if(!tbody) return;
+  tbody.innerHTML = '';
+  const sorted = [...DB.libur].sort((a,b) => a.tgl.localeCompare(b.tgl));
+  sorted.forEach(h => {
+    const d = new Date(h.tgl+'T00:00:00');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}</td>
+      <td>${h.ket}</td>
+      <td><span class="badge ${h.jenis==='cuti'?'badge-orange':'badge-green'}">${h.jenis==='cuti'?'Cuti Bersama':'Libur Nasional'}</span></td>
+      <td><button class="action-btn btn-del-sm" onclick="deleteLibur('${h.tgl}','${h.ket}')">Hapus</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function addLibur() {
+  const tgl = document.getElementById('libur-tgl').value;
+  const ket = document.getElementById('libur-ket').value.trim();
+  const jenis = document.getElementById('libur-jenis').value;
+  if(!tgl || !ket) { toast('Tanggal dan keterangan wajib diisi!', 'error'); return; }
+  DB.libur.push({tgl, ket, jenis});
+  saveDB();
+  document.getElementById('libur-tgl').value = '';
+  document.getElementById('libur-ket').value = '';
+  renderLiburTable();
+  renderSheet();
+  toast('Hari libur ditambahkan!');
+}
+
+function deleteLibur(tgl, ket) {
+  DB.libur = DB.libur.filter(h => !(h.tgl === tgl && h.ket === ket));
+  saveDB();
+  renderLiburTable();
+  renderSheet();
+  toast('Hari libur dihapus.');
+}
+
+function resetLibur() {
+  if(!confirm('Reset hari libur ke template 2026?')) return;
+  DB.libur = defaultLibur2026();
+  saveDB();
+  renderLiburTable();
+  renderSheet();
+  toast('Hari libur direset ke template 2026.');
+}
+
+// ========================================================
+// KATEGORI
+// ========================================================
+function renderKatTable() {
+  const tbody = document.getElementById('kat-tbody');
+  if(!tbody) return;
+  tbody.innerHTML = '';
+  DB.kategori.forEach((k, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${idx+1}</td>
+      <td>${k.nama}</td>
+      <td>${k.judul}</td>
+      <td style="display:flex;gap:4px">
+        <button class="action-btn btn-edit-sm" onclick="editKat(${k.id})">Edit</button>
+        <button class="action-btn btn-del-sm" onclick="deleteKat(${k.id})">Hapus</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function editKat(id) {
+  const k = DB.kategori.find(x => x.id === id);
+  if(!k) return;
+  document.getElementById('kat-id').value = k.id;
+  document.getElementById('kat-nama').value = k.nama;
+  document.getElementById('kat-judul').value = k.judul;
+}
+
+function cancelKat() {
+  document.getElementById('kat-id').value = '';
+  document.getElementById('kat-nama').value = '';
+  document.getElementById('kat-judul').value = '';
+}
+
+function saveKategori() {
+  const id = document.getElementById('kat-id').value;
+  const nama = document.getElementById('kat-nama').value.trim();
+  const judul = document.getElementById('kat-judul').value.trim();
+  if(!nama) { toast('Nama kategori wajib!', 'error'); return; }
+  if(id) {
+    const idx = DB.kategori.findIndex(k => k.id === parseInt(id));
+    if(idx >= 0) { DB.kategori[idx] = {...DB.kategori[idx], nama, judul}; }
+    toast('Kategori diperbarui!');
+  } else {
+    const newId = Math.max(0, ...DB.kategori.map(k => k.id)) + 1;
+    DB.kategori.push({id: newId, nama, judul});
+    toast('Kategori ditambahkan!');
+  }
+  saveDB();
+  cancelKat();
+  renderKatTable();
+  updateKategoriSelect();
+  renderSheet();
+}
+
+function deleteKat(id) {
+  if(DB.kategori.length <= 1) { toast('Minimal 1 kategori harus ada!', 'error'); return; }
+  if(!confirm('Hapus kategori ini?')) return;
+  DB.kategori = DB.kategori.filter(k => k.id !== id);
+  DB.pegawai = DB.pegawai.filter(p => p.kategoriId !== id);
+  if(DB.filter.kategoriId === id) DB.filter.kategoriId = DB.kategori[0]?.id || 1;
+  saveDB();
+  renderKatTable();
+  updateKategoriSelect();
+  renderSheet();
+}
+
+// ========================================================
+// START
+// ========================================================
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
